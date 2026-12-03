@@ -1,4 +1,11 @@
-# Status — Candidate (default path passed on a hosted Colab T4 via the Colab CLI, 2026-11-12, at `1338a4a`)
+# Status — Candidate (default path and scripted DAT20 refusal passed on a hosted Colab T4 via the Colab CLI, 2026-12-03, for the current blob `c777f55e` at `d5dc9a7`)
+
+**2026-12-03 (PR #3).** The current notebook blob `c777f55e` (generated at `7a485d5`: a refused BYOD input now shows as one `Refused: <input>: <reason>` line) passed on fresh Colab Tesla T4s with Colab CLI 0.8.0 (`colab exec`, not a browser `Run all`):
+
+- **Default path:** 12/12 code cells, 0 errors, 1128 s. Every printed result equals the 2026-11-12 run at `1338a4a` apart from the source revision label.
+- **Scripted DAT20 refusal:** `BYOD_PATH=/content/sample_data`, exactly one `Refused:` line in cell `idol_3d-32`, no traceback, no error output in any cell, VM released.
+
+Still open for this blob: a hosted BYOD run with real images, one accepted and one refused (REL12), and a browser `Run all` (REL2). The 2026-11-12 runs at `1338a4a` (blob `5ef5f394`) are history (REL14): since then `d544e86` (oversized BYOD images are shrunk to 4096 px instead of refused) and PR #3 changed the notebook. See `docs/release-verification.md`.
 
 **2026-11-10.** Built on branch `ccr-deb2a494-n7dsf1`, reviewed twice (a torch-path review and a NOTEBOOK_SPEC 3.1
 review; their findings are fixed in `791b564` and after). CI-level checks pass locally (ruff; 46 tests without torch;

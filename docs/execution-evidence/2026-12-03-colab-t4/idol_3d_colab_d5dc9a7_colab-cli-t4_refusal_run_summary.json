@@ -1,0 +1,73 @@
+{
+  "repo": "idol-3d-pipeline",
+  "sha": "d5dc9a72ee88e790a7b85590cdb84c70e9381e36",
+  "notebook": "tutorials/idol_3d_colab.ipynb",
+  "blob": "c777f55e7120186f8b5926a557c957825345dab7",
+  "gpu": "T4",
+  "session": "suite-idol-d5dc9a7-a4b3",
+  "started_utc": "2026-12-03T06:55:47+00:00",
+  "runner": "Colab CLI `colab exec -f` on a fresh session (not a browser Run all)",
+  "env_from": [
+    "HF_TOKEN"
+  ],
+  "env_note": "forwarded to the kernel with `colab exec --env`; values are never recorded",
+  "overrides": [
+    {
+      "name": "USE_BYOD",
+      "from": "False",
+      "to": "True"
+    },
+    {
+      "name": "BYOD_PATH",
+      "from": "''",
+      "to": "'/content/sample_data'"
+    }
+  ],
+  "run_copy_blob": "a02764cf5a6204db0dbd3f1c17034b7f1b0dd64a",
+  "run_copy_sha256": "71076b9d6fbdefd4603b463f38928f22a4bf45abf1dbae762e8685777f58f5d4",
+  "run_copy_note": "refusal run: the run copy is the committed notebook with the listed assignment overrides, cut immediately after the refusal cell and re-serialised (nbformat layout); input_unchanged compares against that copy",
+  "truncated_after_cell": "idol_3d-32",
+  "refusal_cell_ref": "idol_3d-32",
+  "refusal_cell_index": 12,
+  "cells_dropped": 1,
+  "code_cells_dropped": 0,
+  "original_sha256": "89518c1fe0d22af7da68c4e8bddce680e983bde9777874563cefc78671f40a9a",
+  "status": "[suite-idol-d5dc9a7-a4b3] gpu-t4-s-usw4a1-3hzwp0r6zihrb | Hardware: T4 | Shape: Standard | Variant: GPU | Status: IDLE",
+  "exec_exit_code": 0,
+  "stopped": true,
+  "stop_verified": true,
+  "wall_s": 1027.0,
+  "input_unchanged": true,
+  "executed_file": "idol_3d_colab_d5dc9a7_colab-cli-t4_output.ipynb",
+  "log_cells": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "log_total": 12,
+  "code_cells": 12,
+  "executed_cells": 12,
+  "errors": [],
+  "execution_counts": [],
+  "sequential": null,
+  "executed_sha256": "c874339f02e03b06a005d4c3ed737f3d37ac802099fa7008c2c247035f12c672",
+  "log_sequential_complete": true,
+  "mode": "expect_refusal_print",
+  "refusal_mode": "print",
+  "refusal_line": "Refused: sample_data: no image (.png, .jpg, .jpeg, .webp, .bmp) found at /content/sample_data; fix the input and run this cell again (the default results above are unchanged).",
+  "halting_cell_index": 12,
+  "halting_cell_id": "idol_3d-32",
+  "error_cells": [],
+  "refusal_fail_reasons": [],
+  "refusal_ok": true,
+  "verdict": "PASS"
+}

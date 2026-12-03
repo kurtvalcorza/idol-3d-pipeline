@@ -4,7 +4,7 @@
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-speridlabs%2Fidol-ffcc4d?style=flat)](https://huggingface.co/speridlabs/idol)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-**Status: Candidate, not yet run on a hosted runtime** — see [`STATUS.md`](STATUS.md).
+**Status: Candidate** — the current notebook (blob `c777f55e`) passed its default path and a scripted BYOD refusal on a fresh Colab T4 (Colab CLI, 2026-12-03); a hosted BYOD run with real images (REL12) and a browser `Run all` (REL2) are still open — see [`STATUS.md`](STATUS.md).
 
 [Idol](https://huggingface.co/speridlabs/idol) turns one picture of an object into a 3D Gaussian splat, written as a
 standard 3DGS `.ply`. This repository packages it for the DIMER fleet with one change: Idol's configuration loads its

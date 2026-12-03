@@ -1,0 +1,150 @@
+[colab] Parsing notebook '<local-run-dir>/idol_3d_colab_d5dc9a7_colab-cli-t4.ipynb'...
+[colab] Executing cell 1/12 - Infrastructure: check the runtime, accelerator and disk; create or keep this session's run directory...
+{'gpu': 'Tesla T4, 15360 MiB', 'kernel_python': '3.13.16', 'run_directory': '/content/outputs/idol_3d/63fc25cd3b0a', 'weights': '/content/weights', 'environment': '/tmp/idol_3d_env_b0183e2b81dcfe2b', 'free_gib': {'weights': 235.6, 'environment': 235.6}}
+[colab] Executing cell 2/12 - Infrastructure: write and verify the carried package, stage runner, lock and manifests...
+{'carried_files': 25, 'verified': True, 'repository': 'kurtvalcorza/idol-3d-pipeline', 'revision': '7a485d573faa92aa7ef6e466a96ebb247f50b36e', 'generator': 'build_notebook.py/3.1-token'}
+[colab] Executing cell 3/12 - Infrastructure: read HF_TOKEN from this runtime's secrets (needed for the gated DINOv3 encoder)...
+{'hf_token': 'read from the environment (37 characters; not printed, not written to disk)', 'used_for': 'facebook/dinov3-vith16plus-pretrain-lvd1689m'}
+[colab] Executing cell 4/12 - Infrastructure: install the locked runtime into an isolated environment and define the stage runner...
+{'notebook_source': '7a485d573faa92aa7ef6e466a96ebb247f50b36e', 'python': '3.12.12', 'torch': '2.14.0+cu130', 'transformers': '5.22.2', 'diffusers': '0.42.1', 'numpy': '2.5.4', 'PIL': '13.0.0', 'cuda': True, 'locked_packages': 73, 'environment': '/tmp/idol_3d_env_b0183e2b81dcfe2b/venv', 'environment_reused': False, 'setup_seconds': 96}
+[colab] Executing cell 5/12 - Infrastructure: stage and digest-verify the pinned snapshots...
+Running stage 'weights' in the isolated environment; log: /content/outputs/idol_3d/63fc25cd3b0a/logs/weights.log
+{'gated_snapshot': 'dinov3-vith16plus', 'token_account': 'kurtvalcorza', 'access': True}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'snapshot': 'idol', 'model_id': 'speridlabs/idol', 'revision': '2731c2291fc6', 'licence': 'apache-2.0', 'files': 5, 'gib': 2.87, 'verified': True, 'fetched_now': 5}
+{'snapshot': 'flux2-vae-klein', 'model_id': 'black-forest-labs/FLUX.2-klein-4B', 'revision': 'e7b7dc27f91d', 'licence': 'apache-2.0', 'files': 3, 'gib': 0.16, 'verified': True, 'fetched_now': 3}
+{'snapshot': 'dinov3-vith16plus', 'model_id': 'facebook/dinov3-vith16plus-pretrain-lvd1689m', 'revision': 'c807c9eeea85', 'licence': 'dinov3-license', 'files': 3, 'gib': 3.13, 'verified': True, 'fetched_now': 3}
+{'idol_config_encoders': {'dinov3': 'facebook/dinov3-vith16plus-pretrain-lvd1689m', 'flux2_vae': 'black-forest-labs/FLUX.2-dev'}, 'loaded_from': {'dinov3': 'dinov3-vith16plus (same gated model, local verified copy)', 'flux2_vae': 'flux2-vae-klein (Apache-2.0 VAE, local verified copy)'}, 'flux2_dev_in_any_staged_manifest': False}
+{'stage': 'weights', 'status': 'ok', 'seconds': 73.2}
+[colab] Executing cell 6/12 - idol_3d-19...
+Running stage 'prepare' in the isolated environment; log: /content/outputs/idol_3d/63fc25cd3b0a/logs/prepare.log
+{'id': 'backpack', 'size': [768, 768], 'mode_pil': 'RGB', 'has_alpha': False, 'background_removal': 'BiRefNet predicts the object mask', 'request': {'mode': 'synthetic', 'steps': 50, 'num_gaussians': 262144}, 'verdict': 'accepted'}
+{'id': 'armchair', 'size': [768, 768], 'mode_pil': 'RGB', 'has_alpha': False, 'background_removal': 'BiRefNet predicts the object mask', 'request': {'mode': 'synthetic', 'steps': 50, 'num_gaussians': 262144}, 'verdict': 'accepted'}
+{'id': 'porcini', 'size': [768, 1024], 'mode_pil': 'RGB', 'has_alpha': False, 'background_removal': 'BiRefNet predicts the object mask', 'request': {'mode': 'real', 'steps': 50, 'num_gaussians': 262144}, 'verdict': 'accepted'}
+{'refusal_probe': 'tiny image', 'refused_with': 'image: shorter side 32 px < 64 px; supply a larger image of one object'}
+{'refusal_probe': 'unknown mode', 'refused_with': "image: mode 'sketch' is not one of ('synthetic', 'real'): 'synthetic' for renders and generated images (crop 1.2), 'real' for photographs (crop 1.7)"}
+{'refusal_probe': 'gaussians not a multiple of 32', 'refused_with': 'image: num_gaussians 100001 must be a multiple of 32 within 32768..1048576'}
+{'stage': 'prepare', 'status': 'ok', 'seconds': 1.4}
+Sample inputs: two Idol SDK demo images and one CC0 iNaturalist photograph -> /content/outputs/idol_3d/63fc25cd3b0a/outputs/inputs.png
+<IPython.core.display.Image object>
+
+[Image saved to: /tmp/tmpkdcql55a.png]
+[colab] Executing cell 7/12 - idol_3d-21...
+Running stage 'generate' in the isolated environment; log: /content/outputs/idol_3d/63fc25cd3b0a/logs/generate.log
+Loading weights:   0%|          | 0/615 [00:00<?, ?it/s]
+Loading weights:   3%|▎         | 16/615 [00:00<00:07, 84.60it/s]
+Loading weights:   4%|▍         | 25/615 [00:00<00:09, 62.15it/s]
+Loading weights:   6%|▌         | 35/615 [00:00<00:10, 55.40it/s]
+Loading weights:   7%|▋         | 41/615 [00:00<00:12, 44.35it/s]
+Loading weights:   9%|▉         | 54/615 [00:01<00:10, 51.05it/s]
+Loading weights:  10%|▉         | 60/615 [00:01<00:12, 43.56it/s]
+Loading weights:  12%|█▏        | 73/615 [00:01<00:10, 49.97it/s]
+Loading weights:  13%|█▎        | 79/615 [00:01<00:12, 43.07it/s]
+Loading weights:  15%|█▍        | 92/615 [00:01<00:10, 49.06it/s]
+Loading weights:  16%|█▌        | 97/615 [00:02<00:12, 41.32it/s]
+Loading weights:  18%|█▊        | 111/615 [00:02<00:10, 49.04it/s]
+Loading weights:  19%|█▉        | 116/615 [00:02<00:12, 41.34it/s]
+Loading weights:  21%|██        | 130/615 [00:02<00:09, 49.20it/s]
+Loading weights:  22%|██▏       | 135/615 [00:02<00:11, 41.57it/s]
+Loading weights:  24%|██▍       | 149/615 [00:03<00:09, 49.96it/s]
+Loading weights:  25%|██▌       | 155/615 [00:03<00:10, 43.52it/s]
+Loading weights:  27%|██▋       | 168/615 [00:03<00:09, 49.22it/s]
+Loading weights:  28%|██▊       | 173/615 [00:03<00:10, 41.62it/s]
+Loading weights:  30%|███       | 187/615 [00:03<00:08, 49.19it/s]
+Loading weights:  31%|███       | 192/615 [00:04<00:10, 41.68it/s]
+Loading weights:  33%|███▎      | 206/615 [00:04<00:08, 49.38it/s]
+Loading weights:  34%|███▍      | 211/615 [00:04<00:09, 41.74it/s]
+Loading weights:  37%|███▋      | 225/615 [00:04<00:07, 49.35it/s]
+Loading weights:  37%|███▋      | 230/615 [00:04<00:09, 41.78it/s]
+Loading weights:  40%|███▉      | 244/615 [00:05<00:07, 49.62it/s]
+Loading weights:  40%|████      | 249/615 [00:05<00:08, 41.90it/s]
+Loading weights:  43%|████▎     | 263/615 [00:05<00:07, 49.56it/s]
+Loading weights:  44%|████▎     | 268/615 [00:05<00:08, 41.48it/s]
+Loading weights:  46%|████▌     | 282/615 [00:06<00:06, 49.26it/s]
+Loading weights:  47%|████▋     | 287/615 [00:06<00:07, 41.68it/s]
+Loading weights:  49%|████▉     | 301/615 [00:06<00:06, 49.38it/s]
+Loading weights:  50%|████▉     | 306/615 [00:06<00:07, 41.42it/s]
+Loading weights:  52%|█████▏    | 320/615 [00:06<00:05, 49.79it/s]
+Loading weights:  53%|█████▎    | 326/615 [00:07<00:06, 43.31it/s]
+Loading weights:  55%|█████▌    | 339/615 [00:07<00:05, 49.22it/s]
+Loading weights:  56%|█████▌    | 344/615 [00:07<00:06, 41.70it/s]
+Loading weights:  58%|█████▊    | 358/615 [00:07<00:05, 49.36it/s]
+Loading weights:  59%|█████▉    | 363/615 [00:07<00:06, 41.71it/s]
+Loading weights:  61%|██████▏   | 377/615 [00:08<00:04, 48.95it/s]
+Loading weights:  62%|██████▏   | 382/615 [00:08<00:05, 41.21it/s]
+Loading weights:  64%|██████▍   | 396/615 [00:08<00:04, 49.63it/s]
+Loading weights:  65%|██████▌   | 402/615 [00:08<00:04, 43.51it/s]
+Loading weights:  67%|██████▋   | 415/615 [00:08<00:04, 49.25it/s]
+Loading weights:  68%|██████▊   | 420/615 [00:09<00:04, 41.81it/s]
+Loading weights:  71%|███████   | 434/615 [00:09<00:03, 49.34it/s]
+Loading weights:  71%|███████▏  | 439/615 [00:09<00:04, 41.61it/s]
+Loading weights:  74%|███████▎  | 453/615 [00:09<00:03, 49.38it/s]
+Loading weights:  74%|███████▍  | 458/615 [00:09<00:03, 41.64it/s]
+Loading weights:  77%|███████▋  | 472/615 [00:10<00:02, 49.56it/s]
+Loading weights:  78%|███████▊  | 477/615 [00:10<00:03, 41.89it/s]
+Loading weights:  80%|███████▉  | 491/615 [00:10<00:02, 49.32it/s]
+Loading weights:  81%|████████  | 496/615 [00:10<00:02, 41.56it/s]
+Loading weights:  83%|████████▎ | 510/615 [00:10<00:02, 49.53it/s]
+Loading weights:  84%|████████▎ | 515/615 [00:11<00:02, 41.53it/s]
+Loading weights:  86%|████████▌ | 529/615 [00:11<00:01, 49.45it/s]
+Loading weights:  87%|████████▋ | 534/615 [00:11<00:01, 42.09it/s]
+Loading weights:  89%|████████▉ | 548/615 [00:11<00:01, 49.74it/s]
+Loading weights:  90%|████████▉ | 553/615 [00:12<00:01, 42.06it/s]
+Loading weights:  92%|█████████▏| 567/615 [00:12<00:00, 49.46it/s]
+Loading weights:  93%|█████████▎| 572/615 [00:12<00:01, 41.69it/s]
+Loading weights:  95%|█████████▌| 586/615 [00:12<00:00, 49.86it/s]
+Loading weights:  96%|█████████▋| 592/615 [00:12<00:00, 43.63it/s]
+Loading weights:  98%|█████████▊| 605/615 [00:13<00:00, 49.13it/s]
+Loading weights:  99%|█████████▉| 610/615 [00:13<00:00, 48.92it/s]
+Loading weights: 100%|██████████| 615/615 [00:13<00:00, 46.67it/s]
+{'loaded': 'Idol + klein VAE + DINOv3', 'device': 'cuda', 'optimize': False, 'seconds': 75.0, 'python': '3.12.12', 'torch': '2.14.0+cu130', 'transformers': '5.22.2', 'diffusers': '0.42.1', 'numpy': '2.5.4', 'pillow': '13.0.0', 'cuda': True, 'device_name': 'Tesla T4'}
+{'id': 'backpack', 'gaussians': 262144, 'camera': {'yaw': 2.2321, 'pitch': 0.074, 'radius': 3.1206, 'fov': 29.4339}, 'seconds': 222.71, 'mask_replica_matches_sdk': True, 'ply': 'outputs/backpack/backpack.ply', 'ply_bytes': 17826208}
+{'id': 'armchair', 'gaussians': 262144, 'camera': {'yaw': 0.8681, 'pitch': 0.0317, 'radius': 4.4348, 'fov': 25.466}, 'seconds': 226.91, 'mask_replica_matches_sdk': True, 'ply': 'outputs/armchair/armchair.ply', 'ply_bytes': 17826208}
+{'id': 'porcini', 'gaussians': 262144, 'camera': {'yaw': 1.8314, 'pitch': 0.2978, 'radius': 2.4741, 'fov': 45.5814}, 'seconds': 227.04, 'mask_replica_matches_sdk': True, 'ply': 'outputs/porcini/porcini.ply', 'ply_bytes': 17826208}
+{'stage': 'generate', 'status': 'ok', 'seconds': 761.8}
+{'id': 'backpack', 'gaussians': 262144, 'seconds': 222.71, 'camera': {'yaw': 2.2321, 'pitch': 0.074, 'radius': 3.1206, 'fov': 29.4339}, 'mask_replica_matches_sdk': True, 'ply_bytes': 17826208}
+{'id': 'armchair', 'gaussians': 262144, 'seconds': 226.91, 'camera': {'yaw': 0.8681, 'pitch': 0.0317, 'radius': 4.4348, 'fov': 25.466}, 'mask_replica_matches_sdk': True, 'ply_bytes': 17826208}
+{'id': 'porcini', 'gaussians': 262144, 'seconds': 227.04, 'camera': {'yaw': 1.8314, 'pitch': 0.2978, 'radius': 2.4741, 'fov': 45.5814}, 'mask_replica_matches_sdk': True, 'ply_bytes': 17826208}
+[colab] Executing cell 8/12 - idol_3d-23...
+Running stage 'render' in the isolated environment; log: /content/outputs/idol_3d/63fc25cd3b0a/logs/render.log
+{'id': 'backpack', 'verdict': 'well-formed', 'gaussians': 262144, 'ply_verified': True, 'silhouette_iou': 0.7755, 'uncalibrated_diagnostic': {'toward_camera': 0.5202, 'toward_camera_mirrored': 0.4654, 'view_direction': 0.439, 'view_direction_mirrored': 0.4606}}
+{'id': 'armchair', 'verdict': 'well-formed', 'gaussians': 262144, 'ply_verified': True, 'silhouette_iou': 0.7586, 'uncalibrated_diagnostic': {'toward_camera': 0.4503, 'toward_camera_mirrored': 0.4332, 'view_direction': 0.4416, 'view_direction_mirrored': 0.4417}}
+{'id': 'porcini', 'verdict': 'well-formed', 'gaussians': 262144, 'ply_verified': True, 'silhouette_iou': 0.9567, 'uncalibrated_diagnostic': {'toward_camera': 0.5121, 'toward_camera_mirrored': 0.3744, 'view_direction': 0.462, 'view_direction_mirrored': 0.4249}}
+{'verdict': "passed: every splat well-formed, every .ply read back, every mask replica equal to the SDK's input", 'camera_calibration': {'fov_scale': 0.725, 'yaw_offset_deg': -5.0}, 'previews': 'outputs/previews.png', 'record': 'outputs/evaluation.json'}
+{'stage': 'render', 'status': 'ok', 'seconds': 62.8}
+Model input, mask, render from the predicted camera, and three turned views -> /content/outputs/idol_3d/63fc25cd3b0a/outputs/previews.png
+<IPython.core.display.Image object>
+
+[Image saved to: /tmp/tmp4qkmetzs.png]
+{'id': 'backpack', 'structure': 'well-formed', 'ply_verified': True, 'silhouette_iou': 0.7755, 'uncalibrated_diagnostic': {'toward_camera': 0.5202, 'toward_camera_mirrored': 0.4654, 'view_direction': 0.439, 'view_direction_mirrored': 0.4606}}
+{'id': 'armchair', 'structure': 'well-formed', 'ply_verified': True, 'silhouette_iou': 0.7586, 'uncalibrated_diagnostic': {'toward_camera': 0.4503, 'toward_camera_mirrored': 0.4332, 'view_direction': 0.4416, 'view_direction_mirrored': 0.4417}}
+{'id': 'porcini', 'structure': 'well-formed', 'ply_verified': True, 'silhouette_iou': 0.9567, 'uncalibrated_diagnostic': {'toward_camera': 0.5121, 'toward_camera_mirrored': 0.3744, 'view_direction': 0.462, 'view_direction_mirrored': 0.4249}}
+{'camera_calibration': {'fov_scale': 0.725, 'yaw_offset_deg': -5.0, 'pitch_offset_deg': 0.0, 'convention': 'toward_camera', 'fitted': '2026-11-12, leave-one-out on three Colab T4 splats (backpack, armchair, porcini), tools/fit_camera_calibration.py; see the module docstring'}}
+[colab] Executing cell 9/12 - idol_3d-25...
+outputs/armchair/armchair.ply 17826208 bytes
+outputs/armchair/armchair_camera.json 122 bytes
+outputs/armchair/armchair_input.png 475138 bytes
+outputs/armchair/armchair_mask.png 23840 bytes
+outputs/armchair/armchair_render_input_view.png 53006 bytes
+outputs/backpack/backpack.ply 17826208 bytes
+outputs/backpack/backpack_camera.json 124 bytes
+outputs/backpack/backpack_input.png 606178 bytes
+outputs/backpack/backpack_mask.png 30596 bytes
+outputs/backpack/backpack_render_input_view.png 70240 bytes
+outputs/evaluation.json 5448 bytes
+outputs/generation.json 3864 bytes
+outputs/inputs.png 227829 bytes
+outputs/porcini/porcini.ply 17826208 bytes
+outputs/porcini/porcini_camera.json 121 bytes
+outputs/porcini/porcini_input.png 360564 bytes
+outputs/porcini/porcini_mask.png 17231 bytes
+outputs/porcini/porcini_render_input_view.png 38876 bytes
+outputs/previews.png 862227 bytes
+[colab] Executing cell 10/12 - idol_3d-27...
+Skipped: tick RUN_ACTIVITY to try one change on the backpack.
+[colab] Executing cell 11/12 - idol_3d-30...
+Skipped: tick RUN_VAE_CHECK to run the klein-vs-dev VAE check (needs FLUX.2-dev access).
+[colab] Executing cell 12/12 - idol_3d-32...
+Running stage 'byod' in the isolated environment; log: /content/outputs/idol_3d/63fc25cd3b0a/logs/byod.log
+Refused: sample_data: no image (.png, .jpg, .jpeg, .webp, .bmp) found at /content/sample_data; fix the input and run this cell again (the default results above are unchanged).
+[colab] Saving notebook with outputs to '<local-run-dir>/idol_3d_colab_d5dc9a7_colab-cli-t4_output.ipynb'...

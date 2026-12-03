@@ -6,6 +6,7 @@ from __future__ import annotations
 # ruff: noqa: E501  -- messages and records are kept on one line each
 import ast
 import json
+from pathlib import Path
 
 import pytest
 
@@ -126,6 +127,32 @@ def test_lock_pins_every_runtime_dependency_with_hashes():
     lock = (ROOT / "tutorials" / "requirements-colab.lock.txt").read_text(encoding="utf-8")
     build.check_lock(build._pins(ROOT), lock)
     assert "flash-attn" not in lock and "flash_attn" not in lock
+
+
+def _run_byod_cell(notebook, failure: Exception, byod_path: str = "/content/sample_data") -> dict:
+    cell = next(c for c in notebook["cells"] if c.get("id") == "idol_3d-32")
+    source = _source(cell).replace("USE_BYOD = False", "USE_BYOD = True", 1).replace("BYOD_PATH = ''", f"BYOD_PATH = {byod_path!r}", 1)
+
+    def run_stage(*args):
+        raise failure
+
+    scope = {"Path": Path, "ROOT": Path("/nonexistent"), "run_stage": run_stage, "show_image": lambda *a: None}
+    exec(compile(source, "byod_cell", "exec"), scope)
+    return scope
+
+
+def test_byod_refusal_is_one_refused_line_without_a_traceback(notebook, capsys):
+    reason = "no image (.png, .jpg) found at /content/sample_data"
+    _run_byod_cell(notebook, RuntimeError(f"Stage 'byod' failed (exit 2): InputRefused: {reason}"))
+    lines = [line for line in capsys.readouterr().out.splitlines() if line.strip()]
+    assert len(lines) == 1 and lines[0].startswith(f"Refused: sample_data: {reason}; fix the input"), lines
+    assert "Traceback" not in lines[0] and "InputRefused" not in lines[0]
+
+
+def test_byod_cell_keeps_the_traceback_of_a_genuine_failure(notebook, capsys):
+    with pytest.raises(RuntimeError, match="CUDA out of memory"):
+        _run_byod_cell(notebook, RuntimeError("Stage 'byod' failed (exit 2): RuntimeError: CUDA out of memory"))
+    assert "Refused:" not in capsys.readouterr().out
 
 
 def test_section_1_refuses_a_runtime_without_gpu_before_any_download(notebook):
