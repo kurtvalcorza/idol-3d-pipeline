@@ -561,7 +561,8 @@ def main(argv: list[str] | None = None) -> int:
             traceback.print_exc()
         message = str(exc) or repr(exc)
         error_file.write_text(json.dumps({"stage": options.stage, "type": type(exc).__name__, "message": message}), encoding="utf-8")
-        print(f"STAGE FAILED ({options.stage}): {type(exc).__name__}: {message}", flush=True)
+        if type(exc).__name__ != "InputRefused":  # the notebook prints a refusal as its one Refused: line (DAT20)
+            print(f"STAGE FAILED ({options.stage}): {type(exc).__name__}: {message}", flush=True)
         return 2
     print({"stage": options.stage, "status": "ok", "seconds": round(time.perf_counter() - started, 1)}, flush=True)
     return 0

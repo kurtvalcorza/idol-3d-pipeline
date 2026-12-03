@@ -64,8 +64,9 @@ def test_a_stage_run_out_of_order_fails_with_an_instruction(tmp_path):
     assert "generated.json is missing" in error["message"] and "from the top" in error["message"]
 
 
-def test_byod_refuses_bad_paths_before_loading_any_model(tmp_path):
+def test_byod_refuses_bad_paths_before_loading_any_model(tmp_path, capsys):
     assert _run(tmp_path, "byod") == 2
+    assert "STAGE FAILED" not in capsys.readouterr().out  # a refusal is the notebook's one Refused: line (DAT20)
     assert "BYOD_PATH is empty" in json.loads((tmp_path / "run" / "state" / "byod.error.json").read_text())["message"]
     tiny = tmp_path / "tiny.png"
     Image.new("RGB", (16, 16)).save(tiny)
